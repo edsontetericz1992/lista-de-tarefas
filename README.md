@@ -2,6 +2,10 @@
 
 Meu primeiro projeto com front-end e back-end.
 
+*Veja funcionando:* https://lista-de-tarefas-o9gv.onrender.com
+
+(Pode demorar um minuto para abrir.)
+
 ## O que faz
 - Adiciona, risca e apaga tarefas
 - Salva as tarefas em um arquivo no servidor
