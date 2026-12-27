@@ -23,6 +23,7 @@ const servidor = http.createServer((pedido, resposta) => {
   }
 });
 
-servidor.listen(3000, () => {
-  console.log('Acesse http://localhost:3000');
+const porta = process.env.PORT || 3000;
+servidor.listen(porta, () => {
+  console.log('Servidor ligado na porta ' + porta);
 });
