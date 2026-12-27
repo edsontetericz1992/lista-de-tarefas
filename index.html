@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<style>
+  body { background: #1e1e2e; color: white; font-family: Arial; text-align: center; }
+  h1 { color: orange; }
+  button { padding: 8px 16px; border-radius: 8px; }
+  ul { list-style: none; padding: 0; }
+  li { cursor: pointer; padding: 6px; }
+  li button { margin-left: 12px; padding: 4px 8px; }
+  .feita { text-decoration: line-through; color: gray; }
+</style>
+
+<h1>Tarefas do Edson</h1>
+
+<input id="tarefa" placeholder="Digite uma tarefa">
+<button onclick="adicionar()">Adicionar</button>
+<ul id="lista"></ul>
+
+<script>
+  const lista = document.getElementById('lista');
+  let tarefas = [];
+
+  function mostrar() {
+    lista.innerHTML = '';
+    tarefas.forEach(function (tarefa, posicao) {
+      const item = document.createElement('li');
+      item.textContent = tarefa.texto;
+      if (tarefa.feita) item.classList.add('feita');
+      item.onclick = function () {
+        tarefa.feita = !tarefa.feita;
+        salvar();
+      };
+
+      const apagar = document.createElement('button');
+      apagar.textContent = 'Apagar';
+      apagar.onclick = function (evento) {
+        evento.stopPropagation();
+        tarefas.splice(posicao, 1);
+        salvar();
+      };
+
+      item.appendChild(apagar);
+      lista.appendChild(item);
+    });
+  }
+
+  function salvar() {
+    mostrar();
+    fetch('/tarefas', { method: 'POST', body: JSON.stringify(tarefas) });
+  }
+
+  function adicionar() {
+    const campo = document.getElementById('tarefa');
+    if (campo.value === '') return;
+    tarefas.push({ texto: campo.value, feita: false });
+    campo.value = '';
+    salvar();
+  }
+
+  fetch('/tarefas')
+    .then((resposta) => resposta.json())
+    .then((dados) => { tarefas = dados; mostrar(); });
+</script>
